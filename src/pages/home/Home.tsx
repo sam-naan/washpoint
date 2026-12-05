@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
 import { AlertTriangle, ArrowRight, MapPin, PlusCircle, User } from 'lucide-react'
-import { LogoImage, LogoMark } from '@/components/Logo'
+import { LogoLockup, LogoMark } from '@/components/Logo'
 import { BackendNotice } from '@/components/common/BackendNotice'
 import { Skeleton } from '@/components/ui'
 import { OpenBadge } from '@/components/washrooms/parts'
@@ -86,7 +86,7 @@ export default function Home() {
         <BackendNotice />
         <div className="relative flex flex-1 flex-col pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
           <motion.header className="flex items-center justify-between px-5" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }}>
-            <LogoImage className="h-10" />
+            <LogoLockup height={38} />
             <Link to={session ? portal : '/login'} aria-label={session ? 'My account' : 'Log in'}
               className="grid h-11 w-11 place-items-center rounded-full border border-line bg-white text-ink shadow-card transition-transform duration-150 active:scale-95">
               <User className="h-5 w-5" aria-hidden />

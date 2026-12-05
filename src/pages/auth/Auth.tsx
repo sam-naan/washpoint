@@ -16,7 +16,7 @@ function Frame({ title, sub, children }: { title: string; sub: string; children:
     <div className="min-h-screen bg-canvas bg-[radial-gradient(90%_45%_at_50%_0%,#D6EEE2_0%,rgba(245,248,246,0)_75%)]">
       <BackendNotice />
       <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
-        <Logo className="mb-7 self-center" imgClass="h-12" />
+        <Logo className="mb-7 self-center" height={48} />
         <div className="rounded-[28px] border border-line bg-white p-6 shadow-pop sm:p-8">
           <h1 className="text-2xl font-bold">{title}</h1>
           <p className="mb-6 mt-1 text-sm text-muted">{sub}</p>

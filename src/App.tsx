@@ -1,12 +1,13 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useCallback, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
-import { MotionConfig } from 'framer-motion'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { AuthProvider } from '@/hooks/useAuth'
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute'
 import { Skeleton } from '@/components/ui'
-import Entry from '@/pages/home/Entry'
+import Home from '@/pages/home/Home'
+import Splash from '@/pages/splash/Splash'
 import { BottomNav } from '@/components/layout/BottomNav'
 import { Forgot, Login, Register, ResetPassword } from '@/pages/auth/Auth'
 import { About, Contact, NotFound, Privacy, Terms } from '@/pages/Static'
@@ -31,14 +32,18 @@ const qc = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, ret
 const Fallback = () => <div className="p-8"><Skeleton className="h-8 w-56" /><Skeleton className="mt-4 h-72 w-full" /></div>
 
 export default function App() {
+  // The logo animation plays on every app open (each fresh load), not on in-app navigation.
+  const [intro, setIntro] = useState(true)
+  const endIntro = useCallback(() => setIntro(false), [])
   return (
     <MotionConfig reducedMotion="user">
     <QueryClientProvider client={qc}>
       <AuthProvider>
-        <BrowserRouter>
+        <AnimatePresence>{intro && <Splash key="splash" onDone={endIntro} />}</AnimatePresence>
+        {!intro && <BrowserRouter>
           <Suspense fallback={<Fallback />}>
             <Routes>
-              <Route path="/" element={<Entry />} />
+              <Route path="/" element={<Home />} />
               <Route path="/discover" element={<Discover />} />
               <Route path="/route-planner" element={<RoutePlanner />} />
               <Route path="/washroom/:id" element={<WashroomPage />} />
@@ -75,7 +80,7 @@ export default function App() {
             </Routes>
           </Suspense>
           <BottomNav />
-        </BrowserRouter>
+        </BrowserRouter>}
         <Toaster position="top-center" richColors closeButton />
       </AuthProvider>
     </QueryClientProvider>
