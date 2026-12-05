@@ -82,7 +82,7 @@ export default function Discover() {
 
           {/* Mobile bottom sheet */}
           {!sel && (
-            <div className={`absolute inset-x-0 bottom-0 z-20 rounded-t-2xl border border-line bg-white shadow-pop transition-[height] lg:hidden ${sheet === 'open' ? 'h-[70%]' : 'h-[132px]'}`}>
+            <div className={`absolute inset-x-0 bottom-0 z-20 rounded-t-[28px] border border-line bg-white shadow-pop transition-[height] lg:hidden ${sheet === 'open' ? 'h-[70%]' : 'h-[208px]'}`}>
               <button className="flex w-full flex-col items-center py-2" aria-expanded={sheet === 'open'} aria-label={sheet === 'open' ? 'Collapse list' : 'Expand list'} onClick={() => setSheet(sheet === 'open' ? 'peek' : 'open')}>
                 <span className="h-1 w-10 rounded-full bg-black/15" />
                 <span className="mt-1 text-xs font-medium text-muted">{q.isSuccess ? `${results.length} washrooms` : 'Loading…'}</span>

@@ -8,7 +8,11 @@ const col = (title: string, items: [string, string][]) => (
 )
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-white">
+    <>
+    <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-1 px-4 py-6 text-xs text-muted lg:hidden">
+      {[['About', '/about'], ['Contact', '/contact'], ['Privacy', '/privacy'], ['Terms', '/terms']].map(([l, t]) => <Link key={t} to={t} className="py-1">{l}</Link>)}
+    </nav>
+    <footer className="hidden border-t border-line bg-white lg:block">
       <div className="container-page grid gap-10 py-12 md:grid-cols-5">
         <div className="md:col-span-2">
           <Logo />
@@ -20,5 +24,6 @@ export function Footer() {
       </div>
       <div className="border-t border-line py-4 text-center text-xs text-muted">© {new Date().getFullYear()} WASHPOINT. Sample listings are labelled DEMO DATA.</div>
     </footer>
+    </>
   )
 }

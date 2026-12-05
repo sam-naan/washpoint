@@ -49,7 +49,7 @@ export function BusinessLanding() {
         <p className="eyebrow">For businesses</p>
         <h1 className="mt-2 max-w-2xl text-4xl font-extrabold">Be the stop travellers choose.</h1>
         <p className="mt-4 max-w-xl text-lg text-muted">List your hotel, restaurant, dhaba or petrol pump washroom on WASHPOINT. Add facilities and photos, keep availability current, and respond to reviews.</p>
-        <div className="mt-6 flex gap-3"><Button asChild size="lg"><Link to="/business/register">Register your business</Link></Button><Button asChild size="lg" variant="outline"><Link to="/business/dashboard">Open portal</Link></Button></div>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row"><Button asChild size="lg"><Link to="/business/register">Register your business</Link></Button><Button asChild size="lg" variant="outline"><Link to="/business/dashboard">Open portal</Link></Button></div>
         <ol className="mt-12 grid gap-6 md:grid-cols-3">{['Register your business', 'Add your washroom, facilities and photos', 'Administrator reviews and verifies — then you go live'].map((t, i) => <li key={t} className="border-t-2 border-brand pt-3"><p className="font-display text-sm text-muted">0{i + 1}</p><p className="mt-1 font-semibold">{t}</p></li>)}</ol>
       </main><Footer />
     </div>

@@ -122,7 +122,7 @@ export default function MapView({ washrooms, selectedId, onSelect, userPosition,
   return (
     <div className={`relative ${className}`}>
       <div ref={ref} className="absolute inset-0" role="application" aria-label="Interactive map of washrooms" />
-      <div className="absolute right-3 top-3 flex flex-col gap-2">
+      <div className="absolute right-3 top-[4.75rem] flex flex-col gap-2 lg:top-3">
         <div className="flex flex-col overflow-hidden rounded-lg border border-line bg-white shadow-card">
           <button type="button" aria-label="Zoom in" className="p-2 hover:bg-canvas" onClick={() => map.current?.setZoom((map.current.getZoom() ?? 7) + 1)}><Plus className="h-4 w-4" /></button>
           <button type="button" aria-label="Zoom out" className="border-t border-line p-2 hover:bg-canvas" onClick={() => map.current?.setZoom((map.current.getZoom() ?? 7) - 1)}><Minus className="h-4 w-4" /></button>
