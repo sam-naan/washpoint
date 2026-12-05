@@ -12,7 +12,7 @@ export default function WashroomPage() {
   const { id } = useParams()
   const q = useQuery({ queryKey: ['washroom', id], queryFn: () => getWashroom(id!), enabled: !!id })
   return (
-    <div className="min-h-screen bg-canvas"><SiteHeader />
+    <div className="min-h-full bg-canvas"><SiteHeader />
       <main className="container-page py-6">
         <Link to="/discover" className="mb-4 inline-flex items-center gap-1 text-sm text-brand"><ArrowLeft className="h-4 w-4" />Back to discovery</Link>
         {q.isLoading ? <div className="space-y-3"><Skeleton className="h-10 w-1/2" /><Skeleton className="h-64" /></div>

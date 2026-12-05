@@ -5,7 +5,7 @@ import { WashroomForm } from '@/components/washrooms/WashroomForm'
 export default function Suggest() {
   const nav = useNavigate()
   return (
-    <div className="min-h-screen bg-canvas"><SiteHeader />
+    <div className="min-h-full bg-canvas"><SiteHeader />
       <main className="container-page max-w-3xl py-10">
         <h1 className="text-2xl font-bold">Suggest a washroom</h1>
         <p className="mt-1 text-sm text-muted">Community suggestions are marked as community-contributed and appear publicly only after an administrator approves them.</p>

@@ -82,8 +82,7 @@ export default function Home() {
   const install = useInstall()
   const portal = role === 'ADMIN' ? '/admin/dashboard' : role === 'BUSINESS_OWNER' ? '/business/dashboard' : '/profile'
   return (
-    <div className="min-h-dvh bg-[#E4ECE8] lg:py-6">
-      <main className="relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col overflow-hidden bg-canvas lg:min-h-[calc(100dvh-3rem)] lg:rounded-[36px] lg:shadow-pop lg:ring-1 lg:ring-line">
+      <main className="relative flex min-h-full flex-col overflow-hidden bg-canvas">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(80%_100%_at_85%_0%,#D6EEE2_0%,rgba(245,248,246,0)_70%)]" />
         <BackendNotice />
         <div className="relative flex flex-1 flex-col pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
@@ -125,6 +124,5 @@ export default function Home() {
           <TopStops />
         </div>
       </main>
-    </div>
   )
 }

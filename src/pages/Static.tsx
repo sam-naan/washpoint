@@ -3,7 +3,7 @@ import { Footer } from '@/components/layout/Footer'
 
 function Page({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-canvas"><SiteHeader />
+    <div className="min-h-full bg-canvas"><SiteHeader />
       <main className="container-page max-w-3xl py-14"><h1 className="text-3xl font-bold">{title}</h1><div className="mt-6 space-y-4 leading-relaxed text-ink/90">{children}</div></main>
       <Footer />
     </div>

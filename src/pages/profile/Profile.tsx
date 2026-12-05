@@ -17,7 +17,7 @@ import { REPORT_LABEL } from '@/types'
 import { initials, timeAgo } from '@/lib/utils'
 
 const ACT: Record<string, string> = { REVIEW_SUBMITTED: 'Submitted a review', REPORT_SUBMITTED: 'Submitted a report', WASHROOM_SAVED: 'Saved a washroom' }
-const shell = (children: React.ReactNode) => <div className="min-h-screen bg-canvas"><SiteHeader /><main className="container-page py-8">{children}</main></div>
+const shell = (children: React.ReactNode) => <div className="min-h-full bg-canvas"><SiteHeader /><main className="container-page py-8">{children}</main></div>
 
 export function SavedPage() {
   const { session } = useAuth()

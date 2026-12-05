@@ -2,6 +2,8 @@
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
+    // The product is a phone app: no wider breakpoints, so every screen keeps its mobile layout.
+    screens: {},
     extend: {
       colors: {
         brand: { DEFAULT: '#087F5B', 600: '#087F5B', 500: '#16A36A', 50: '#E8F5EE', 700: '#066847' },

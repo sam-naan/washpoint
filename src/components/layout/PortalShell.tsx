@@ -9,11 +9,12 @@ export function PortalShell({ title, items }: { title: string; items: { to: stri
   const nav = useNavigate()
   const cls = ({ isActive }: { isActive: boolean }) => cn('flex items-center gap-2.5 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium', isActive ? 'bg-brand-50 text-brand-700' : 'text-ink/80 hover:bg-black/5')
   return (
-    <div className="min-h-screen bg-canvas lg:flex">
+    <div className="min-h-full bg-canvas lg:flex">
       <aside className="border-b border-line bg-white lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-4 py-3 lg:block lg:py-5">
-          <Logo to="/" />
-          <p className="eyebrow mt-0 lg:mt-3">{title}</p>
+          <Logo to="/business/dashboard" />
+          <p className="eyebrow">{title}</p>
+          <button type="button" aria-label="Log out" className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white" onClick={async () => { await signOut(); nav('/') }}><LogOut className="h-[18px] w-[18px]" aria-hidden /></button>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:pb-0" aria-label={title}>
           {items.map((i) => <NavLink key={i.to} to={i.to} className={cls}>{i.icon}{i.label}</NavLink>)}

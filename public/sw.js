@@ -1,6 +1,6 @@
 // Minimal offline support: pages are network-first, hashed build assets are cache-first.
 // Requests to other origins (Supabase, Google Maps) are never intercepted or cached.
-const CACHE = 'washpoint-v1'
+const CACHE = 'washpoint-v2'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.add('/')).then(() => self.skipWaiting()))
