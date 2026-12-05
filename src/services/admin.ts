@@ -62,3 +62,6 @@ export async function auditLog() {
 export async function userActivityCounts() {
   return unwrap(await supabase.from('user_activity').select('activity_type, created_at').order('created_at', { ascending: false }).limit(2000)) as { activity_type: string; created_at: string }[]
 }
+export async function removeImage(id: string) {
+  unwrap(await supabase.from('washroom_images').delete().eq('id', id).select().single())
+}
