@@ -1,3 +1,4 @@
+import { isRepresentative } from '@/lib/photoCredits'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -33,6 +34,7 @@ export function DetailBody({ w, compact = false }: { w: Washroom; compact?: bool
   const need = (fn: () => void) => () => { if (!session) { toast('Log in to continue'); nav('/login'); return } fn() }
   const facilities: Facility[] = FACILITY_TYPES.map((t) => w.washroom_facilities?.find((f) => f.facility_type === t) ?? { facility_type: t, availability_status: 'NOT_VERIFIED' as const })
   const imgs = w.washroom_images ?? []
+  const representative = imgs.some((i) => isRepresentative(i.image_url))
   const share = async () => {
     const url = `${window.location.origin}/washroom/${w.id}`
     try { if (navigator.share) await navigator.share({ title: w.name, url }); else { await navigator.clipboard.writeText(url); toast.success('Link copied') } } catch { /* cancelled */ }
@@ -52,6 +54,7 @@ export function DetailBody({ w, compact = false }: { w: Washroom; compact?: bool
           {imgs.slice(0, 5).map((i, k) => <img key={i.id} src={i.image_url} alt={`${w.name} photo ${k + 1}`} loading="lazy" className={`w-full rounded-lg object-cover ${k === 0 && imgs.length > 1 ? 'col-span-2 row-span-2 h-full' : 'h-28'}`} />)}
         </div>
       ) : <div className="rounded-lg border border-dashed border-line bg-canvas p-4 text-center text-xs text-muted">No photos uploaded yet.</div>}
+      {representative && <p className="text-xs text-muted">Representative photos, not of this exact place.</p>}
 
       <div className="flex flex-wrap gap-2">
         <Button asChild><a href={navUrl(w)} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" />Get Directions</a></Button>

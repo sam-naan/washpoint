@@ -1,6 +1,7 @@
 import { Droplets, Accessibility, Baby, MapPin, Navigation } from 'lucide-react'
 import { fmtDistance, timeAgo, cn } from '@/lib/utils'
 import type { Washroom } from '@/types'
+import { isRepresentative } from '@/lib/photoCredits'
 import { CATEGORY_LABEL } from '@/types'
 import { CleanlinessInline, EntryBadge, OpenBadge, VerificationBadge, availableFacilities } from './parts'
 
@@ -12,7 +13,8 @@ export function WashroomCard({ w, selected, onSelect, extra }: { w: Washroom; se
   return (
     <button type="button" onClick={onSelect} aria-pressed={selected}
       className={cn('flex w-full gap-3 rounded-2xl border bg-white p-3.5 text-left shadow-card transition-[transform,border-color] duration-150 hover:border-brand/50 active:scale-[0.99]', selected ? 'border-brand ring-2 ring-brand/15' : 'border-line')}>
-      <div className="h-[92px] w-[92px] shrink-0 overflow-hidden rounded-xl bg-brand-50">
+      <div className="relative h-[92px] w-[92px] shrink-0 overflow-hidden rounded-xl bg-brand-50">
+        {isRepresentative(img) && <span className="absolute inset-x-0 bottom-0 z-10 bg-ink/65 py-0.5 text-center text-[9px] font-semibold text-white">Representative</span>}
         {img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center text-brand/60"><MapPin className="h-6 w-6" aria-hidden /></div>}
       </div>
       <div className="min-w-0 flex-1">

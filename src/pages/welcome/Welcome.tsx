@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { listWashrooms } from '@/services/washrooms'
 import { backendConfigured } from '@/lib/env'
 import { cn } from '@/lib/utils'
+import { isRepresentative } from '@/lib/photoCredits'
 import type { Washroom } from '@/types'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -62,7 +63,7 @@ function PhotoCard({ stops }: { stops: Washroom[] }) {
   const photos = stops.filter((w) => w.washroom_images?.length).slice(0, 4)
   return (
     <>
-      <CardTitle sub={stops.length ? `${stops.length} verified listings to browse.` : 'Photos help you choose.'}>Look before you stop</CardTitle>
+      <CardTitle sub={photos.some((w) => isRepresentative(w.washroom_images![0].image_url)) ? `${stops.length} listings. Representative photos shown.` : `${stops.length} verified listings to browse.`}>Look before you stop</CardTitle>
       <div className="mt-4 grid flex-1 grid-cols-2 grid-rows-2 gap-2 px-4 pb-4">
         {photos.map((w, i) => (
           <motion.figure key={w.id} {...pop(i)} className="relative min-h-0 overflow-hidden rounded-2xl bg-brand-50">

@@ -1,5 +1,6 @@
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { Footer } from '@/components/layout/Footer'
+import { PHOTO_CREDITS } from '@/lib/photoCredits'
 
 function Page({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -14,6 +15,11 @@ export const About = () => (
     <p>WASHPOINT helps travellers discover clean, accessible washrooms nearby and along their route, check what each facility offers, and navigate there with confidence.</p>
     <p>Listings come from three sources: public geographic data, businesses that register their own facilities, and community contributions. Every listing shows its source, last update and verification status. Owner-submitted availability is never presented as independently verified.</p>
     <p>Our first demonstration corridor is Belagavi–Bengaluru, Karnataka. Records marked <strong>DEMO DATA</strong> are fictional samples.</p>
+    <h2 className="pt-4 text-xl font-bold">Photo credits</h2>
+    <p>Demo listings use representative photos from Wikimedia Commons, shown at reduced size. They are not pictures of the listed places.</p>
+    <ul className="space-y-1 text-sm">
+      {PHOTO_CREDITS.map((c) => <li key={c.url}><a className="text-brand underline" href={c.url} target="_blank" rel="noreferrer">{c.title}</a> by {c.author}, {c.license}</li>)}
+    </ul>
   </Page>
 )
 export const Contact = () => <Page title="Contact"><p>For partnerships, listing corrections or support, write to the WASHPOINT team at the contact address configured for your deployment (set in README &gt; Configuration).</p></Page>

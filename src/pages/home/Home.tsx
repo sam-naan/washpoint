@@ -11,6 +11,7 @@ import { useInstall } from '@/lib/pwa'
 import { listWashrooms } from '@/services/washrooms'
 import { backendConfigured } from '@/lib/env'
 import { effectiveCleanliness } from '@/lib/utils'
+import { isRepresentative } from '@/lib/photoCredits'
 import { CATEGORY_LABEL, FACILITY_LABEL, type FacilityType, type Washroom } from '@/types'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -25,6 +26,7 @@ function PlaceCard({ w }: { w: Washroom }) {
       <div className="relative h-[168px] bg-brand-50">
         {photos[0] && <img src={photos[0].image_url} alt={`Photo of ${w.name}`} loading="lazy" className="h-full w-full object-cover" />}
         <span className="absolute left-3 top-3"><OpenBadge w={w} /></span>
+        {isRepresentative(photos[0]?.image_url) && <span className="absolute bottom-3 left-3 rounded-full bg-ink/65 px-2.5 py-1 text-[11px] font-semibold text-white">Representative photo</span>}
         {photos.length > 1 && <span className="absolute bottom-3 right-3 rounded-full bg-ink/60 px-2.5 py-1 text-[11px] font-semibold text-white">{photos.length} photos</span>}
       </div>
       <div className="p-4">
