@@ -1,5 +1,5 @@
-import { lazy, Suspense, useCallback, useState } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
@@ -9,7 +9,9 @@ import { Skeleton } from '@/components/ui'
 import Home from '@/pages/home/Home'
 import Splash from '@/pages/splash/Splash'
 import { BottomNav } from '@/components/layout/BottomNav'
-import { Forgot, Login, Register, ResetPassword } from '@/pages/auth/Auth'
+import { Forgot, ResetPassword } from '@/pages/auth/Auth'
+import Welcome from '@/pages/welcome/Welcome'
+import AccountAccess from '@/pages/welcome/AccountAccess'
 import { About, Contact, NotFound, Privacy, Terms } from '@/pages/Static'
 
 const Discover = lazy(() => import('@/pages/discover/Discover'))
@@ -31,25 +33,36 @@ const AdmShell = A('AdminShell'), AdmDash = A('AdminDashboard'), AdmW = A('Admin
 const qc = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false } } })
 const Fallback = () => <div className="p-8"><Skeleton className="h-8 w-56" /><Skeleton className="mt-4 h-72 w-full" /></div>
 
+/** The scrolling area inside the phone-width frame; each new screen starts at the top. */
+function Screen({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const { pathname } = useLocation()
+  useEffect(() => { ref.current?.scrollTo(0, 0) }, [pathname])
+  return <div ref={ref} className="phone-scroll">{children}</div>
+}
+
 export default function App() {
   // The logo animation plays on every app open (each fresh load), not on in-app navigation.
   const [intro, setIntro] = useState(true)
   const endIntro = useCallback(() => setIntro(false), [])
   return (
     <MotionConfig reducedMotion="user">
+    <div className="phone">
     <QueryClientProvider client={qc}>
       <AuthProvider>
         <AnimatePresence>{intro && <Splash key="splash" onDone={endIntro} />}</AnimatePresence>
         {!intro && <BrowserRouter>
+          <Screen>
           <Suspense fallback={<Fallback />}>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<Welcome />} />
+              <Route path="/home" element={<Home />} />
               <Route path="/discover" element={<Discover />} />
               <Route path="/route-planner" element={<RoutePlanner />} />
               <Route path="/washroom/:id" element={<WashroomPage />} />
               <Route path="/emergency" element={<Emergency />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
+              <Route path="/login/:kind?" element={<AccountAccess />} />
+              <Route path="/register" element={<Navigate to="/login/traveller?mode=signup" replace />} />
               <Route path="/forgot-password" element={<Forgot />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/about" element={<About />} /><Route path="/contact" element={<Contact />} /><Route path="/privacy" element={<Privacy />} /><Route path="/terms" element={<Terms />} />
@@ -80,10 +93,12 @@ export default function App() {
             </Routes>
           </Suspense>
           <BottomNav />
+          </Screen>
         </BrowserRouter>}
         <Toaster position="top-center" richColors closeButton />
       </AuthProvider>
     </QueryClientProvider>
+    </div>
     </MotionConfig>
   )
 }

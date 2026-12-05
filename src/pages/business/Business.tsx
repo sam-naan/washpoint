@@ -44,7 +44,7 @@ const NeedBiz = () => <EmptyState icon={<Building2 className="h-6 w-6" />} title
 
 export function BusinessLanding() {
   return (
-    <div className="min-h-screen bg-canvas"><SiteHeader />
+    <div className="min-h-full bg-canvas"><SiteHeader />
       <main className="container-page py-16">
         <p className="eyebrow">For businesses</p>
         <h1 className="mt-2 max-w-2xl text-4xl font-extrabold">Be the stop travellers choose.</h1>
@@ -59,16 +59,16 @@ export function BusinessLanding() {
 export function BusinessRegister() {
   const { session, role, refreshProfile } = useAuth(); const nav = useNavigate(); const qc = useQueryClient()
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<BusinessForm>({ resolver: zodResolver(businessSchema), defaultValues: { category: 'DHABA' } })
-  if (!session) return <Navigate to="/register" replace />
+  if (!session) return <Navigate to="/login/provider?mode=signup" replace />
   if (role === 'USER') return (
-    <div className="min-h-screen bg-canvas"><SiteHeader /><main className="container-page max-w-xl py-16"><ErrorState message="This account was created as a traveller. Register a new account and choose “Business owner” to list a washroom." /></main></div>
+    <div className="min-h-full bg-canvas"><SiteHeader /><main className="container-page max-w-xl py-16"><ErrorState message="This account was created as a traveller. Register a new account and choose “Business owner” to list a washroom." /></main></div>
   )
   const go = async (v: BusinessForm) => {
     try { await registerBusiness(session.user.id, v); await refreshProfile(); qc.invalidateQueries({ queryKey: ['myBiz'] }); toast.success('Business registered. Verification is pending.'); nav('/business/dashboard') }
     catch (e) { toast.error((e as Error).message) }
   }
   return (
-    <div className="min-h-screen bg-canvas"><SiteHeader />
+    <div className="min-h-full bg-canvas"><SiteHeader />
       <main className="container-page max-w-2xl py-10">
         <h1 className="text-2xl font-bold">Register your business</h1><p className="mt-1 text-sm text-muted">An administrator verifies each business before it receives the verified badge.</p>
         <form onSubmit={handleSubmit(go)} className="mt-6 grid gap-4 rounded-xl border border-line bg-white p-6 sm:grid-cols-2" noValidate>
