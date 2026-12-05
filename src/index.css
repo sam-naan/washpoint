@@ -1,0 +1,21 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/inter';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-ink; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; outline-style: solid; }
+  ::selection { background: #cfeadb; }
+}
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .eyebrow { @apply font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand; }
+  .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .field-error { @apply mt-1 text-xs text-danger; }
+}
+.gm-style .gm-style-iw-c { border-radius: 10px !important; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

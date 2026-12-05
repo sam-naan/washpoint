@@ -8,7 +8,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: { vendor: ['react', 'react-dom', 'react-router-dom'], charts: ['recharts'], supa: ['@supabase/supabase-js'] },
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return undefined
+          if (id.includes('recharts') || id.includes('d3-')) return 'charts'
+          if (id.includes('@supabase')) return 'supa'
+          if (id.includes('react-router') || id.includes('/react-dom/') || id.includes('/react/')) return 'vendor'
+          return undefined
+        },
       },
     },
   },
