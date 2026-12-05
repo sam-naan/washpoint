@@ -10,7 +10,7 @@ const tabs = [
   { to: '/saved', label: 'Saved', icon: Bookmark },
   { to: '/profile', label: 'Profile', icon: User },
 ]
-const HIDE = ['/', '/login', '/register', '/forgot-password', '/reset-password', '/admin', '/business']
+const HIDE = ['/login', '/register', '/forgot-password', '/reset-password', '/admin', '/business']
 const FULL_BLEED = ['/discover', '/route-planner']
 
 /** Phone tab bar. Hidden on the home screen, auth and portals, and on desktop (the header carries navigation there). */
