@@ -69,7 +69,7 @@ export default function Discover() {
             <div className="flex-1"><PlaceInput id="search-place-m" label="Search a place" placeholder="Search city, landmark, business" value={placeText} onChange={(v) => { setPlaceText(v); setFilters({ ...filters, q: v }) }} onPlace={(p) => setOrigin(p.location)} /></div>
             <Button variant="outline" size="icon" className="bg-white" aria-label="Filters" onClick={() => setShowFilters(true)}><SlidersHorizontal className="h-4 w-4" />{activeFilterCount(filters) > 0 && <span className="sr-only">{activeFilterCount(filters)} active</span>}</Button>
           </div>
-          {!mapsConfigured && <div className="absolute inset-x-3 bottom-24 hidden rounded-lg bg-white p-3 text-xs shadow-pop lg:block">Add a Google Maps key to enable the interactive map.</div>}
+          {!mapsConfigured && <div className="absolute inset-x-3 bottom-24 hidden rounded-lg bg-white p-3 text-xs shadow-pop lg:block">Add a Geoapify key to enable the interactive map.</div>}
 
           {/* Detail drawer */}
           {sel && (

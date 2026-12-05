@@ -9,7 +9,7 @@ import { OpenBadge, EntryBadge, CleanlinessInline, VerificationBadge } from '@/c
 import { useGeolocation } from '@/hooks/useGeolocation'
 import { nearbyWashrooms } from '@/services/washrooms'
 import { fmtDistance, isOpenNow, navUrl } from '@/lib/utils'
-import { geocode } from '@/integrations/maps/google'
+import { geocode } from '@/integrations/maps/geoapify'
 import { mapsConfigured } from '@/lib/env'
 import type { LatLng, Washroom } from '@/types'
 import { CATEGORY_LABEL } from '@/types'
@@ -35,7 +35,7 @@ export default function Emergency() {
   }
   const [first, ...rest] = res ?? []
   return (
-    <div className="min-h-screen bg-canvas"><BackendNotice /><SiteHeader />
+    <div className="min-h-full bg-canvas"><BackendNotice /><SiteHeader />
       <main className="mx-auto max-w-2xl px-4 py-10">
         <div className="text-center">
           <Siren className="mx-auto h-8 w-8 text-brand" aria-hidden />
@@ -47,7 +47,7 @@ export default function Emergency() {
               <p className="text-sm font-medium">{geo.status === 'denied' ? 'Location permission was denied.' : 'Location is not available.'} Enter where you are:</p>
               <div className="mt-2 flex gap-2"><div className="flex-1"><PlaceInput id="manual" label="Your location" placeholder="Town, landmark or highway stop" value={manual} onChange={setManual} onPlace={(p) => byText(p.location)} /></div>
                 <Button onClick={() => byText()} aria-label="Search"><Search className="h-4 w-4" /></Button></div>
-              {!mapsConfigured && <p className="mt-2 text-xs text-muted">Place search needs a Google Maps key.</p>}
+              {!mapsConfigured && <p className="mt-2 text-xs text-muted">Place search needs a Geoapify key.</p>}
             </div>
           )}
         </div>

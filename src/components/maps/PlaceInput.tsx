@@ -1,32 +1,40 @@
-import { useEffect, useRef } from 'react'
-import { loadGoogle } from '@/integrations/maps/google'
+import { useEffect, useState } from 'react'
+import { autocomplete, type Place } from '@/integrations/maps/geoapify'
 import { mapsConfigured } from '@/lib/env'
 import { Input } from '@/components/ui'
 import type { LatLng } from '@/types'
 
-/** Text input with Google Places Autocomplete (restricted to India). Falls back to a plain input without a key. */
+/** Text input with Geoapify place suggestions (India). Falls back to a plain input without a key. */
 export function PlaceInput({ value, onChange, onPlace, placeholder, label, id }: {
   value: string; onChange: (v: string) => void; onPlace?: (p: { label: string; location: LatLng }) => void; placeholder?: string; label: string; id: string
 }) {
-  const ref = useRef<HTMLInputElement>(null)
-  const cb = useRef(onPlace); cb.current = onPlace
-  const chg = useRef(onChange); chg.current = onChange
+  const [options, setOptions] = useState<Place[]>([])
+  const [typed, setTyped] = useState('')
+
   useEffect(() => {
-    if (!mapsConfigured || !ref.current) return
-    let ac: google.maps.places.Autocomplete | undefined
-    loadGoogle().then((g) => {
-      if (!ref.current) return
-      ac = new g.maps.places.Autocomplete(ref.current, { componentRestrictions: { country: 'in' }, fields: ['geometry', 'formatted_address', 'name'] })
-      ac.addListener('place_changed', () => {
-        const p = ac!.getPlace()
-        if (p.geometry?.location) {
-          const label = p.formatted_address ?? p.name ?? ''
-          chg.current(label)
-          cb.current?.({ label, location: { lat: p.geometry.location.lat(), lng: p.geometry.location.lng() } })
-        }
-      })
-    }).catch(() => {})
-    return () => { if (ac) google.maps.event.clearInstanceListeners(ac) }
-  }, [])
-  return <Input id={id} ref={ref} aria-label={label} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} autoComplete="off" />
+    if (!mapsConfigured || typed.trim().length < 3) { setOptions([]); return }
+    const ctl = new AbortController()
+    const t = setTimeout(() => { autocomplete(typed.trim(), ctl.signal).then(setOptions).catch(() => {}) }, 300)
+    return () => { clearTimeout(t); ctl.abort() }
+  }, [typed])
+
+  const close = () => { setOptions([]); setTyped('') }
+  const pick = (p: Place) => { onChange(p.label); onPlace?.(p); close() }
+
+  return (
+    <div className="relative">
+      <Input id={id} aria-label={label} placeholder={placeholder} value={value} autoComplete="off"
+        onChange={(e) => { onChange(e.target.value); setTyped(e.target.value) }}
+        onBlur={() => setTimeout(close, 150)} />
+      {options.length > 0 && (
+        <ul role="listbox" aria-label={`${label} suggestions`} className="absolute inset-x-0 top-full z-50 mt-1 max-h-60 overflow-y-auto rounded-lg border border-line bg-white py-1 shadow-pop">
+          {options.map((p) => (
+            <li key={`${p.label}${p.location.lat}`} role="option" aria-selected="false">
+              <button type="button" className="block w-full px-3 py-2 text-left text-sm hover:bg-brand-50" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(p)}>{p.label}</button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
 }

@@ -10,7 +10,7 @@ import { FilterPanel } from '@/components/washrooms/FilterPanel'
 import { WashroomCard } from '@/components/washrooms/WashroomCard'
 import { DetailBody } from '@/components/washrooms/DetailBody'
 import { Button, EmptyState, ErrorState, Badge } from '@/components/ui'
-import { computeDetour, computeRoutes, geocode, type RouteResult, type TravelMode } from '@/integrations/maps/google'
+import { computeDetour, computeRoutes, geocode, type RouteResult, type TravelMode } from '@/integrations/maps/geoapify'
 import { washroomsAlongRoute } from '@/services/washrooms'
 import { applyFilters, emptyFilters, type Filters } from '@/lib/filters'
 import { fmtDistance, navUrl, haversineM } from '@/lib/utils'
@@ -86,13 +86,13 @@ export default function RoutePlanner() {
                 {MODES.map((m) => <button key={m.id} type="button" role="radio" aria-checked={mode === m.id} onClick={() => setMode(m.id)} className={`flex items-center justify-center gap-1.5 rounded-md border py-2 text-xs font-medium ${mode === m.id ? 'border-brand bg-brand-50 text-brand-700' : 'border-line'}`}><m.icon className="h-4 w-4" />{m.label}</button>)}
               </div>
               <Button type="submit" className="w-full" loading={state === 'loading'} disabled={!mapsConfigured}><RouteIcon className="h-4 w-4" />Find washrooms on route</Button>
-              {!mapsConfigured && <p className="text-xs text-muted">Route planning needs a Google Maps API key (see README).</p>}
+              {!mapsConfigured && <p className="text-xs text-muted">Route planning needs a Geoapify API key (see README).</p>}
             </form>
 
             {route && (
               <div className="rounded-lg bg-brand-50 p-3 text-sm">
                 <p className="font-display font-semibold">{fmtDistance(route.distanceM)} · {fmtDur(route.durationS)}</p>
-                <p className="text-xs text-muted">via {route.summary || 'selected route'} · travel time from Google Maps, without live traffic guarantees</p>
+                <p className="text-xs text-muted">via {route.summary || 'selected route'} · travel time from Geoapify, without live traffic guarantees</p>
                 {routes.length > 1 && <div className="mt-2 flex flex-wrap gap-1.5">{routes.map((r, i) => <button key={i} onClick={() => pickRoute(i)} aria-pressed={i === ri} className={`rounded-md border px-2 py-1 text-xs ${i === ri ? 'border-brand bg-white font-semibold' : 'border-line bg-white/60'}`}>Route {i + 1} · {fmtDistance(r.distanceM)}</button>)}</div>}
                 <label className="mt-3 block text-xs font-medium">Search corridor: {fmtDistance(corridor)} either side of the road
                   <input type="range" min={1000} max={10000} step={500} value={corridor} onChange={(e) => applyCorridor(Number(e.target.value))} className="mt-1 w-full accent-[#087F5B]" /></label>

@@ -1,6 +1,6 @@
 # WASHPOINT — Find. Reach. Travel Comfortably.
 
-Smart washroom discovery and travel assistance. React 19 + TypeScript + Vite + Tailwind, Supabase (Postgres + PostGIS, Auth, Storage, RLS), Google Maps Platform.
+Smart washroom discovery and travel assistance. React 19 + TypeScript + Vite + Tailwind, Supabase (Postgres + PostGIS, Auth, Storage, RLS), Geoapify maps (Leaflet).
 
 Three experiences in one app: **Traveller** (`/`, `/discover`, `/route-planner`, `/washroom/:id`, `/emergency`, `/saved`, `/reviews`, `/profile`, `/suggest`), **Business portal** (`/business/*`) and **Admin portal** (`/admin/*`).
 
@@ -16,7 +16,7 @@ npm run dev
 |---|---|---|
 | `VITE_SUPABASE_URL` | Supabase > Project Settings > API | |
 | `VITE_SUPABASE_ANON_KEY` | same (anon / publishable key) | Safe in the browser. **Never** use the service-role key here. |
-| `VITE_GOOGLE_MAPS_API_KEY` | Google Cloud Console | Enable Maps JavaScript, Places and Directions APIs. Restrict by HTTP referrer. |
+| `VITE_GEOAPIFY_API_KEY` | Geoapify dashboard (myprojects.geoapify.com) | Map tiles, place search and routing. Restrict the key to your domains. |
 
 Without the Maps key the app still runs: lists work, the map shows an "unavailable" state, and route planning is disabled. Without Supabase keys a setup notice is shown.
 
@@ -32,7 +32,7 @@ Key design points
 - **Ratings are computed** from `APPROVED` reviews by trigger; official inspection score is a separate admin-only field and shown separately in the UI.
 - One review per user per washroom (unique constraint). Image uploads: JPG/PNG/WebP ≤ 5 MB, enforced client-side and by the storage bucket; users can only write into their own `<uid>/` folder.
 - Admin actions on key tables are written to `admin_audit_log`.
-- Route search: `washrooms_along_route(path, corridor_m)` (PostGIS `ST_DWithin` on the route polyline returned by Google Directions) returns distance-from-route and position along the route. Road detour for a stop is computed on demand with a Directions waypoint request.
+- Route search: `washrooms_along_route(path, corridor_m)` (PostGIS `ST_DWithin` on the route polyline returned by Geoapify Routing) returns distance-from-route and position along the route. Road detour for a stop is computed on demand with a Directions waypoint request.
 
 ## Demo accounts (create securely — nothing is hard-coded)
 
@@ -54,5 +54,15 @@ Vercel: framework preset *Vite*, add the three env vars, and a SPA rewrite of al
 ## Known limitations
 - No licensed photography is bundled; the landing hero is a vector map composition. Add real images under `src/assets`.
 - OpenStreetMap import (Source 1) is not implemented; the schema supports `source = 'OSM'` for an import script/Edge Function.
-- Map, Places and Directions flows need a Google key and a live Supabase project; they were not exercised end-to-end in the build environment.
+- Map, place search and routing flows need a Geoapify key and a live Supabase project; they were not exercised end-to-end in the build environment.
 - UI primitives follow shadcn/ui conventions on Radix but were hand-written, not generated with the shadcn CLI.
+
+## Android APK
+
+```
+npm run android:sync
+cd android
+./gradlew assembleDebug
+```
+
+The APK is written to `android/app/build/outputs/apk/debug/`. The website can also be installed from Chrome (Add to Home screen).

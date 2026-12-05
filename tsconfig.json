@@ -4,7 +4,7 @@
     "module": "ESNext", "skipLibCheck": true, "moduleResolution": "bundler", "allowImportingTsExtensions": true,
     "isolatedModules": true, "moduleDetection": "force", "noEmit": true, "jsx": "react-jsx",
     "strict": true, "noUnusedLocals": false, "noFallthroughCasesInSwitch": true,
-    "paths": { "@/*": ["./src/*"] }, "types": ["vite/client", "google.maps"]
+    "paths": { "@/*": ["./src/*"] }, "types": ["vite/client"]
   },
   "include": ["src"]
 }
