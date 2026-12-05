@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
-import { Building2, LayoutDashboard, MessageSquare, PlusCircle, Settings, Timer, UserCog, BadgeCheck, Droplets } from 'lucide-react'
+import { Building2, LayoutDashboard, MessageSquare, PlusCircle, Settings, Timer, UserCog, BadgeCheck, Droplets, Camera, CheckCircle2, Circle } from 'lucide-react'
 import { PortalShell } from '@/components/layout/PortalShell'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { Footer } from '@/components/layout/Footer'
@@ -12,15 +11,14 @@ import { WashroomForm } from '@/components/washrooms/WashroomForm'
 import { Badge, Button, Card, EmptyState, ErrorState, Field, Input, Select, Skeleton, Stars, Stat, Textarea } from '@/components/ui'
 import { VerificationBadge } from '@/components/washrooms/parts'
 import { useAuth } from '@/hooks/useAuth'
-import { businessSchema, type BusinessForm } from '@/schemas'
-import { businessReports, businessReviews, businessWashrooms, myBusinesses, registerBusiness, respondToReview, updateBusiness } from '@/services/business'
+import { businessReports, businessReviews, businessWashrooms, myBusinesses, respondToReview, updateBusiness } from '@/services/business'
 import { setAvailability } from '@/services/washrooms'
 import { supabase } from '@/integrations/supabase/client'
-import { AVAILABILITY_LABEL, CATEGORY_LABEL, type Availability } from '@/types'
+import { AVAILABILITY_LABEL, CATEGORY_LABEL, type Availability, type Washroom } from '@/types'
 import { hoursLabel, timeAgo } from '@/lib/utils'
 
 export const BusinessShell = () => (
-  <PortalShell title="Business portal" items={[
+  <PortalShell title="Provider" tabs={false} items={[
     { to: '/business/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-4 w-4" /> },
     { to: '/business/washrooms', label: 'Washrooms', icon: <Droplets className="h-4 w-4" /> },
     { to: '/business/add-washroom', label: 'Add washroom', icon: <PlusCircle className="h-4 w-4" /> },
@@ -40,7 +38,7 @@ function useBiz() {
   return { biz, ws, business: biz.data?.[0] }
 }
 const Loading = () => <div className="space-y-3"><Skeleton className="h-8 w-48" /><Skeleton className="h-40" /></div>
-const NeedBiz = () => <EmptyState icon={<Building2 className="h-6 w-6" />} title="Register your business first" body="Add your business details to start listing washrooms." action={<Button asChild><Link to="/business/register">Register business</Link></Button>} />
+const NeedBiz = () => <EmptyState icon={<Building2 className="h-6 w-6" />} title="Finish setting up your account" body="Add your business, location, washroom details and photos. It takes about three minutes." action={<Button asChild><Link to="/business/register">Set up account</Link></Button>} />
 
 export function BusinessLanding() {
   return (
@@ -56,41 +54,32 @@ export function BusinessLanding() {
   )
 }
 
-export function BusinessRegister() {
-  const { session, role, refreshProfile } = useAuth(); const nav = useNavigate(); const qc = useQueryClient()
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<BusinessForm>({ resolver: zodResolver(businessSchema), defaultValues: { category: 'DHABA' } })
-  if (!session) return <Navigate to="/login/provider?mode=signup" replace />
-  if (role === 'USER') return (
-    <div className="min-h-full bg-canvas"><SiteHeader /><main className="container-page max-w-xl py-16"><ErrorState message="This account was created as a traveller. Register a new account and choose “Business owner” to list a washroom." /></main></div>
-  )
-  const go = async (v: BusinessForm) => {
-    try { await registerBusiness(session.user.id, v); await refreshProfile(); qc.invalidateQueries({ queryKey: ['myBiz'] }); toast.success('Business registered. Verification is pending.'); nav('/business/dashboard') }
-    catch (e) { toast.error((e as Error).message) }
-  }
+export { default as BusinessRegister } from './Register'
+
+const Thumb = ({ w }: { w: Washroom }) => (
+  <div className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-2xl bg-brand-50">
+    {w.washroom_images?.[0] ? <img src={w.washroom_images[0].image_url} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-brand"><Camera className="h-6 w-6" aria-hidden /></div>}
+  </div>
+)
+const StatusBadge = ({ status }: { status: string }) => status === 'VERIFIED'
+  ? <Badge tone="green"><BadgeCheck className="h-3 w-3" />Verified business</Badge>
+  : <Badge tone={status === 'PENDING' ? 'amber' : 'red'}>Verification {status.toLowerCase()}</Badge>
+
+function AvailabilityPicker({ w, onSet }: { w: Washroom; onSet: (s: Availability) => void }) {
   return (
-    <div className="min-h-full bg-canvas"><SiteHeader />
-      <main className="container-page max-w-2xl py-10">
-        <h1 className="text-2xl font-bold">Register your business</h1><p className="mt-1 text-sm text-muted">An administrator verifies each business before it receives the verified badge.</p>
-        <form onSubmit={handleSubmit(go)} className="mt-6 grid gap-4 rounded-xl border border-line bg-white p-6 sm:grid-cols-2" noValidate>
-          <Field label="Business name" error={errors.business_name?.message}><Input {...register('business_name')} /></Field>
-          <Field label="Owner name" error={errors.owner_name?.message}><Input {...register('owner_name')} /></Field>
-          <Field label="Email" error={errors.email?.message}><Input type="email" {...register('email')} /></Field>
-          <Field label="Phone" error={errors.phone?.message}><Input type="tel" {...register('phone')} /></Field>
-          <div className="sm:col-span-2"><Field label="Address" error={errors.address?.message}><Input {...register('address')} /></Field></div>
-          <Field label="Category" error={errors.category?.message}><Select {...register('category')}>{Object.entries(CATEGORY_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select></Field>
-          <div />
-          <Field label="Latitude" error={errors.latitude?.message}><Input inputMode="decimal" {...register('latitude', { valueAsNumber: true })} /></Field>
-          <Field label="Longitude" error={errors.longitude?.message}><Input inputMode="decimal" {...register('longitude', { valueAsNumber: true })} /></Field>
-          <div className="sm:col-span-2"><Field label="About (optional)"><Textarea {...register('description')} /></Field></div>
-          <div className="sm:col-span-2"><Button type="submit" size="lg" loading={isSubmitting}>Register business</Button></div>
-        </form>
-      </main>
+    <div role="radiogroup" aria-label={`Availability for ${w.name}`} className="grid grid-cols-2 gap-1.5">
+      {(Object.keys(AVAILABILITY_LABEL) as Availability[]).map((s) => <button key={s} type="button" role="radio" aria-checked={w.availability_status === s} onClick={() => onSet(s)} className={`rounded-full border px-2 py-1.5 text-xs font-semibold ${w.availability_status === s ? 'border-brand bg-brand text-white' : 'border-line bg-white'}`}>{AVAILABILITY_LABEL[s]}</button>)}
     </div>
   )
+}
+function useSetAvailability() {
+  const qc = useQueryClient()
+  return async (id: string, s: Availability) => { try { await setAvailability(id, s); qc.invalidateQueries({ queryKey: ['bizW'] }); toast.success('Availability updated') } catch (e) { toast.error((e as Error).message) } }
 }
 
 export function BizDashboard() {
   const { biz, ws, business } = useBiz()
+  const set = useSetAvailability()
   const ids = (ws.data ?? []).map((w) => w.id)
   const rev = useQuery({ queryKey: ['bizRev', ids], queryFn: () => businessReviews(ids), enabled: ws.isSuccess })
   const rep = useQuery({ queryKey: ['bizRep', ids], queryFn: () => businessReports(ids), enabled: ws.isSuccess })
@@ -98,17 +87,54 @@ export function BizDashboard() {
   if (biz.isError) return <ErrorState message={(biz.error as Error).message} onRetry={() => biz.refetch()} />
   if (!business) return <NeedBiz />
   const w = ws.data ?? []; const rated = w.filter((x) => x.cleanliness_rating != null)
-  const avg = rated.length ? (rated.reduce((s, x) => s + Number(x.cleanliness_rating), 0) / rated.length).toFixed(1) : '—'
+  const avg = rated.length ? (rated.reduce((s, x) => s + Number(x.cleanliness_rating), 0) / rated.length).toFixed(1) : 'None'
+  const steps = [
+    { done: true, label: 'Business details', to: '/business/profile' },
+    { done: w.length > 0, label: 'Add a washroom', to: '/business/add-washroom' },
+    { done: w.some((x) => x.washroom_images?.length), label: 'Upload photos', to: '/business/washrooms' },
+    { done: w.some((x) => x.washroom_facilities?.some((f) => f.availability_status === 'AVAILABLE')), label: 'Mark your facilities', to: '/business/washrooms' },
+    { done: business.verification_status === 'VERIFIED', label: 'Verified by admin', to: '/business/profile' },
+  ]
+  const done = steps.filter((x) => x.done).length
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-3"><h1 className="text-2xl font-bold">{business.business_name}</h1>{business.verification_status === 'VERIFIED' ? <Badge tone="green"><BadgeCheck className="h-3 w-3" />Verified business</Badge> : <Badge tone="amber">Verification {business.verification_status.toLowerCase()}</Badge>}</div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <Stat label="Washroom listings" value={w.length} /><Stat label="Profile views" value={w.reduce((s, x) => s + x.view_count, 0)} hint="Counts views of verified listings" />
-        <Stat label="Avg. cleanliness" value={avg} hint="From approved reviews" /><Stat label="Total reviews" value={rev.data?.length ?? '—'} /><Stat label="Pending reports" value={rep.data?.length ?? '—'} />
+    <div className="space-y-5">
+      <section className="rounded-[26px] bg-[linear-gradient(135deg,#0C3B2D,#087F5B)] p-5 text-white">
+        <p className="text-xs font-semibold text-white/80">{CATEGORY_LABEL[business.category]}</p>
+        <h1 className="font-display text-2xl font-extrabold text-white">{business.business_name}</h1>
+        <p className="mt-1 text-sm text-white/85">{business.address}</p>
+        <div className="mt-3"><StatusBadge status={business.verification_status} /></div>
+      </section>
+
+      {done < steps.length && (
+        <Card className="p-4">
+          <div className="flex items-center justify-between"><h2 className="font-display font-bold">Account setup</h2><span className="text-xs font-semibold text-brand-700">{done} of {steps.length}</span></div>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-brand-50"><div className="h-full rounded-full bg-brand" style={{ width: `${(done / steps.length) * 100}%` }} /></div>
+          <ul className="mt-3 space-y-1">{steps.map((x) => (
+            <li key={x.label}><Link to={x.to} className="flex items-center gap-2.5 py-1.5 text-sm">
+              {x.done ? <CheckCircle2 className="h-5 w-5 text-brand" aria-label="Done" /> : <Circle className="h-5 w-5 text-muted" aria-label="To do" />}
+              <span className={x.done ? 'text-muted line-through' : 'font-semibold'}>{x.label}</span></Link></li>))}</ul>
+        </Card>
+      )}
+
+      <div className="grid grid-cols-2 gap-3">
+        <Stat label="Washrooms" value={w.length} /><Stat label="Views" value={w.reduce((s, x) => s + x.view_count, 0)} />
+        <Stat label="Cleanliness" value={avg} hint="From reviews" /><Stat label="Reviews" value={rev.data?.length ?? 0} hint={`${rep.data?.length ?? 0} open reports`} />
       </div>
-      <Card className="p-5"><h2 className="font-semibold">Your listings</h2>
-        {w.length === 0 ? <p className="mt-2 text-sm text-muted">No washrooms yet. <Link to="/business/add-washroom" className="text-brand">Add your first washroom</Link>.</p>
-          : <ul className="mt-3 divide-y divide-line">{w.map((x) => <li key={x.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm"><span className="font-medium">{x.name}</span><VerificationBadge w={x} /></li>)}</ul>}</Card>
+
+      <div className="grid grid-cols-4 gap-2 text-center">
+        {[{ to: '/business/add-washroom', label: 'Add', icon: PlusCircle }, { to: '/business/availability', label: 'Status', icon: Timer }, { to: '/business/reviews', label: 'Reviews', icon: MessageSquare }, { to: '/business/profile', label: 'Profile', icon: Building2 }].map(({ to, label, icon: I }) => (
+          <Link key={to} to={to} className="rounded-2xl border border-line bg-white py-3 text-xs font-semibold shadow-card"><I className="mx-auto mb-1 h-5 w-5 text-brand" aria-hidden />{label}</Link>))}
+      </div>
+
+      <section className="space-y-3">
+        <h2 className="font-display text-lg font-extrabold">Your washrooms</h2>
+        {w.length === 0 ? <EmptyState title="No washrooms yet" body="Add one so travellers can find you." action={<Button asChild><Link to="/business/add-washroom">Add washroom</Link></Button>} />
+          : w.map((x) => (
+            <Card key={x.id} className="space-y-3 p-3">
+              <div className="flex gap-3"><Thumb w={x} /><div className="min-w-0"><p className="truncate font-display font-bold">{x.name}</p><p className="text-xs text-muted">{hoursLabel(x.opening_hours)}</p><div className="mt-1.5"><VerificationBadge w={x} /></div></div></div>
+              <AvailabilityPicker w={x} onSet={(s) => set(x.id, s)} />
+            </Card>))}
+      </section>
     </div>
   )
 }
@@ -120,12 +146,12 @@ export function BizWashrooms() {
   const editing = ws.data?.find((w) => w.id === edit)
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between"><h1 className="text-2xl font-bold">Washrooms</h1><Button asChild><Link to="/business/add-washroom"><PlusCircle className="h-4 w-4" />Add washroom</Link></Button></div>
-      {editing ? <Card className="p-5"><div className="mb-4 flex justify-between"><h2 className="font-semibold">Edit {editing.name}</h2><button className="text-sm text-muted" onClick={() => setEdit(null)}>Cancel</button></div>
+      <div className="flex items-center justify-between"><h1 className="text-2xl font-bold">Washrooms</h1><Button asChild size="sm"><Link to="/business/add-washroom"><PlusCircle className="h-4 w-4" />Add</Link></Button></div>
+      {editing ? <Card className="p-4"><div className="mb-4 flex justify-between"><h2 className="font-semibold">Edit {editing.name}</h2><button className="text-sm text-muted" onClick={() => setEdit(null)}>Cancel</button></div>
         <p className="mb-4 rounded-md bg-warning/10 p-2 text-xs">Changing the name or location of a verified listing sends it back for admin review.</p>
         <WashroomForm existing={editing} onSaved={() => { setEdit(null); qc.invalidateQueries({ queryKey: ['bizW'] }) }} /></Card>
         : ws.data?.length ? ws.data.map((w) => (
-          <Card key={w.id} className="flex flex-wrap items-center justify-between gap-3 p-4"><div><p className="font-display font-semibold">{w.name}</p><p className="text-xs text-muted">{CATEGORY_LABEL[w.category]} · {hoursLabel(w.opening_hours)} · updated {timeAgo(w.last_updated_at)}</p><div className="mt-1.5"><VerificationBadge w={w} /></div></div>
+          <Card key={w.id} className="flex items-center gap-3 p-3"><Thumb w={w} /><div className="min-w-0 flex-1"><p className="truncate font-display font-semibold">{w.name}</p><p className="text-xs text-muted">{CATEGORY_LABEL[w.category]} · updated {timeAgo(w.last_updated_at)}</p><div className="mt-1.5"><VerificationBadge w={w} /></div></div>
             <Button variant="outline" size="sm" onClick={() => setEdit(w.id)}>Edit</Button></Card>))
         : <EmptyState title="No washrooms listed" body="Add a washroom to submit it for review." action={<Button asChild><Link to="/business/add-washroom">Add washroom</Link></Button>} />}
     </div>
