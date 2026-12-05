@@ -157,3 +157,6 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 .env
 .env.local
+
+# public client keys for production builds (no secrets)
+!.env.production
