@@ -1,0 +1,11 @@
+{
+  "name": "WASHPOINT",
+  "short_name": "WASHPOINT",
+  "description": "Find. Reach. Travel Comfortably.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#087F5B",
+  "theme_color": "#087F5B",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

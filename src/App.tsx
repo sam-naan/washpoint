@@ -2,10 +2,12 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
+import { MotionConfig } from 'framer-motion'
 import { AuthProvider } from '@/hooks/useAuth'
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute'
 import { Skeleton } from '@/components/ui'
-import Landing from '@/pages/landing/Landing'
+import Entry from '@/pages/home/Entry'
+import { BottomNav } from '@/components/layout/BottomNav'
 import { Forgot, Login, Register, ResetPassword } from '@/pages/auth/Auth'
 import { About, Contact, NotFound, Privacy, Terms } from '@/pages/Static'
 
@@ -30,12 +32,13 @@ const Fallback = () => <div className="p-8"><Skeleton className="h-8 w-56" /><Sk
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <QueryClientProvider client={qc}>
       <AuthProvider>
         <BrowserRouter>
           <Suspense fallback={<Fallback />}>
             <Routes>
-              <Route path="/" element={<Landing />} />
+              <Route path="/" element={<Entry />} />
               <Route path="/discover" element={<Discover />} />
               <Route path="/route-planner" element={<RoutePlanner />} />
               <Route path="/washroom/:id" element={<WashroomPage />} />
@@ -71,9 +74,11 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          <BottomNav />
         </BrowserRouter>
         <Toaster position="top-center" richColors closeButton />
       </AuthProvider>
     </QueryClientProvider>
+    </MotionConfig>
   )
 }

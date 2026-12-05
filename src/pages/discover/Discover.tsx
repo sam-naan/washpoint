@@ -42,7 +42,7 @@ export default function Discover() {
   )
 
   return (
-    <div className="flex h-[100dvh] flex-col bg-canvas">
+    <div className="flex h-app flex-col bg-canvas">
       <BackendNotice /><SiteHeader compact />
       <div className="flex min-h-0 flex-1">
         {/* Desktop left panel */}

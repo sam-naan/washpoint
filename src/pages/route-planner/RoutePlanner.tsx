@@ -73,7 +73,7 @@ export default function RoutePlanner() {
   }
 
   return (
-    <div className="flex h-[100dvh] flex-col bg-canvas"><BackendNotice /><SiteHeader compact />
+    <div className="flex h-app flex-col bg-canvas"><BackendNotice /><SiteHeader compact />
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <aside className="flex max-h-[60dvh] w-full shrink-0 flex-col overflow-y-auto border-b border-line bg-white lg:max-h-none lg:w-[400px] lg:border-b-0 lg:border-r order-2 lg:order-1">
           <div className="space-y-4 p-4">

@@ -5,7 +5,8 @@
 @tailwind utilities;
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { overscroll-behavior-y: none; touch-action: manipulation; }
   body { @apply bg-canvas text-ink font-sans antialiased; }
   h1, h2, h3, h4 { @apply font-display tracking-tight text-ink; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-brand; outline-style: solid; }
@@ -17,5 +18,8 @@
   .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
   .field-error { @apply mt-1 text-xs text-danger; }
 }
+/* Full-height map screens: leave room for the phone tab bar, none on desktop. */
+.h-app { height: calc(100dvh - 4rem - env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { .h-app { height: 100dvh; } }
 .gm-style .gm-style-iw-c { border-radius: 10px !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
