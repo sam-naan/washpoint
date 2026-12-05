@@ -7,17 +7,17 @@ import { Loader2, Star, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-display font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-display font-semibold transition-[transform,background-color,box-shadow] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        primary: 'bg-brand text-white hover:bg-brand-700',
-        outline: 'border border-line bg-white text-ink hover:bg-canvas',
+        primary: 'bg-brand text-white shadow-[0_8px_18px_-8px_rgba(8,127,91,0.7)] hover:bg-brand-700',
+        outline: 'border border-line bg-white text-ink shadow-card hover:bg-canvas',
         ghost: 'text-ink hover:bg-black/5',
         danger: 'bg-danger text-white hover:bg-danger/90',
         soft: 'bg-brand-50 text-brand-700 hover:bg-brand-50/70',
       },
-      size: { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4 text-sm', lg: 'h-12 px-6 text-base', icon: 'h-10 w-10' },
+      size: { sm: 'h-9 px-3.5 text-sm', md: 'h-11 px-5 text-sm', lg: 'h-14 px-7 text-base', icon: 'h-11 w-11' },
     },
     defaultVariants: { variant: 'primary', size: 'md' },
   },
@@ -33,12 +33,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ classN
 })
 Button.displayName = 'Button'
 
-const inputCls = 'w-full rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-canvas'
-export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => <input ref={ref} className={cn(inputCls, 'h-10', className)} {...p} />)
+const inputCls = 'w-full rounded-lg border border-line bg-white px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-canvas'
+export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => <input ref={ref} className={cn(inputCls, 'h-11', className)} {...p} />)
 Input.displayName = 'Input'
-export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(({ className, ...p }, ref) => <textarea ref={ref} className={cn(inputCls, 'min-h-[88px] py-2', className)} {...p} />)
+export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(({ className, ...p }, ref) => <textarea ref={ref} className={cn(inputCls, 'min-h-[96px] py-2.5', className)} {...p} />)
 Textarea.displayName = 'Textarea'
-export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(({ className, ...p }, ref) => <select ref={ref} className={cn(inputCls, 'h-10 pr-8', className)} {...p} />)
+export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(({ className, ...p }, ref) => <select ref={ref} className={cn(inputCls, 'h-11 pr-8', className)} {...p} />)
 Select.displayName = 'Select'
 
 export function Field({ label, error, children, hint }: { label: string; error?: string; children: React.ReactNode; hint?: string }) {
@@ -57,10 +57,10 @@ const badgeCls = {
   red: 'bg-danger/10 text-danger', outline: 'border border-line bg-white text-muted',
 }
 export function Badge({ tone = 'neutral', className, children }: { tone?: keyof typeof badgeCls; className?: string; children: React.ReactNode }) {
-  return <span className={cn('inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium', badgeCls[tone], className)}>{children}</span>
+  return <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium', badgeCls[tone], className)}>{children}</span>
 }
-export const Skeleton = ({ className }: { className?: string }) => <div className={cn('animate-pulse rounded-md bg-black/[0.06]', className)} aria-hidden />
-export const Card = ({ className, ...p }: React.HTMLAttributes<HTMLDivElement>) => <div className={cn('rounded-xl border border-line bg-white shadow-card', className)} {...p} />
+export const Skeleton = ({ className }: { className?: string }) => <div className={cn('animate-pulse rounded-lg bg-black/[0.06]', className)} aria-hidden />
+export const Card = ({ className, ...p }: React.HTMLAttributes<HTMLDivElement>) => <div className={cn('rounded-2xl border border-line bg-white shadow-card', className)} {...p} />
 
 export function EmptyState({ icon, title, body, action }: { icon?: React.ReactNode; title: string; body?: string; action?: React.ReactNode }) {
   return (

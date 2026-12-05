@@ -11,8 +11,8 @@ export function WashroomCard({ w, selected, onSelect, extra }: { w: Washroom; se
   const facs = availableFacilities(w).slice(0, 4)
   return (
     <button type="button" onClick={onSelect} aria-pressed={selected}
-      className={cn('flex w-full gap-3 rounded-xl border bg-white p-3 text-left transition-colors hover:border-brand/50', selected ? 'border-brand ring-2 ring-brand/15' : 'border-line')}>
-      <div className="h-[88px] w-[88px] shrink-0 overflow-hidden rounded-lg bg-brand-50">
+      className={cn('flex w-full gap-3 rounded-2xl border bg-white p-3.5 text-left shadow-card transition-[transform,border-color] duration-150 hover:border-brand/50 active:scale-[0.99]', selected ? 'border-brand ring-2 ring-brand/15' : 'border-line')}>
+      <div className="h-[92px] w-[92px] shrink-0 overflow-hidden rounded-xl bg-brand-50">
         {img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center text-brand/60"><MapPin className="h-6 w-6" aria-hidden /></div>}
       </div>
       <div className="min-w-0 flex-1">
@@ -36,5 +36,5 @@ export function WashroomCard({ w, selected, onSelect, extra }: { w: Washroom; se
   )
 }
 export function CardSkeletons({ n = 4 }: { n?: number }) {
-  return <>{Array.from({ length: n }).map((_, i) => <div key={i} className="h-[150px] animate-pulse rounded-xl border border-line bg-white" aria-hidden />)}</>
+  return <>{Array.from({ length: n }).map((_, i) => <div key={i} className="h-[150px] animate-pulse rounded-2xl border border-line bg-white" aria-hidden />)}</>
 }

@@ -13,6 +13,8 @@
   ::selection { background: #cfeadb; }
 }
 @layer components {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
   .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
   .eyebrow { @apply font-display text-xs font-semibold uppercase tracking-[0.14em] text-brand; }
   .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
