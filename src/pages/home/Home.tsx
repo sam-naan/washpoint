@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
-import { AlertTriangle, ArrowRight, MapPin, PlusCircle, User } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Download, MapPin, PlusCircle, User } from 'lucide-react'
 import { LogoLockup, LogoMark } from '@/components/Logo'
 import { BackendNotice } from '@/components/common/BackendNotice'
 import { Skeleton } from '@/components/ui'
@@ -9,6 +9,7 @@ import { OpenBadge } from '@/components/washrooms/parts'
 import { Stars } from '@/components/ui'
 import { effectiveCleanliness } from '@/lib/utils'
 import { useAuth } from '@/hooks/useAuth'
+import { useInstall } from '@/lib/pwa'
 import { listWashrooms } from '@/services/washrooms'
 import { backendConfigured } from '@/lib/env'
 import { CATEGORY_LABEL, type Washroom } from '@/types'
@@ -78,6 +79,7 @@ function TopStops() {
 
 export default function Home() {
   const { session, role } = useAuth()
+  const install = useInstall()
   const portal = role === 'ADMIN' ? '/admin/dashboard' : role === 'BUSINESS_OWNER' ? '/business/dashboard' : '/profile'
   return (
     <div className="min-h-dvh bg-[#E4ECE8] lg:py-6">
@@ -111,6 +113,14 @@ export default function Home() {
               </Link>
             </motion.div>
           </div>
+
+          {install && (
+            <div className="mt-3 px-5">
+              <button type="button" onClick={install} className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-brand/30 bg-white text-sm font-semibold text-brand-700 shadow-card transition-transform duration-150 active:scale-[0.98]">
+                <Download className="h-4 w-4" aria-hidden />Install WASHPOINT app
+              </button>
+            </div>
+          )}
 
           <TopStops />
         </div>
