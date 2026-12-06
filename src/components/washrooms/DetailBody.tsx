@@ -99,7 +99,7 @@ export function DetailBody({ w, compact = false }: { w: Washroom; compact?: bool
 
       <section aria-labelledby="rev-h">
         <div className="flex items-center justify-between"><h2 id="rev-h" className="text-sm font-semibold">Reviews</h2>
-          <div className="flex gap-2"><Button size="sm" variant="outline" onClick={need(() => setRep(true))}><Flag className="h-3.5 w-3.5" />Report issue</Button><Button size="sm" onClick={need(() => setRev(true))}><StarIcon className="h-3.5 w-3.5" />Submit review</Button></div></div>
+          <div className="flex gap-2"><Button size="sm" variant="outline" onClick={need(() => setRep(true))}><Flag className="h-3.5 w-3.5" />Report issue</Button><Button size="sm" onClick={need(() => setRev(true))}><StarIcon className="h-3.5 w-3.5" />Write a review</Button></div></div>
         <div className="mt-3 space-y-3">
           {reviews.isLoading ? <Skeleton className="h-20" /> : reviews.isError ? <ErrorState message={(reviews.error as Error).message} onRetry={() => reviews.refetch()} />
             : reviews.data!.length === 0 ? <p className="rounded-lg border border-dashed border-line p-4 text-center text-sm text-muted">No reviews yet. Visited? Be the first to share.</p>

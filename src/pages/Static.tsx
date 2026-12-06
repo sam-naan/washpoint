@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { Footer } from '@/components/layout/Footer'
 import { PHOTO_CREDITS } from '@/lib/photoCredits'
@@ -18,7 +19,7 @@ export const About = () => (
     <h2 className="pt-4 text-xl font-bold">Photo credits</h2>
     <p>Demo listings use representative photos from Wikimedia Commons, shown at reduced size. They are not pictures of the listed places.</p>
     <ul className="space-y-1 text-sm">
-      {PHOTO_CREDITS.map((c) => <li key={c.url}><a className="text-brand underline" href={c.url} target="_blank" rel="noreferrer">{c.title}</a> by {c.author}, {c.license}</li>)}
+      {PHOTO_CREDITS.map((c) => <li key={c.url}><a className="inline-block py-2 text-brand underline" href={c.url} target="_blank" rel="noreferrer">{c.title}</a> by {c.author}, {c.license}</li>)}
     </ul>
   </Page>
 )
@@ -36,5 +37,15 @@ export const Terms = () => (
   </Page>
 )
 export function NotFound() {
-  return <Page title="Page not found"><p>The page you are looking for does not exist.</p></Page>
+  return (
+    <div className="min-h-full bg-canvas"><SiteHeader />
+      <main className="px-6 py-16 text-center">
+        <p className="font-display text-6xl font-extrabold text-brand">404</p>
+        <h1 className="mt-3 font-display text-2xl font-extrabold">Page not found</h1>
+        <p className="mx-auto mt-2 max-w-xs text-sm text-muted">The page you are looking for does not exist or has moved.</p>
+        <Link to="/home" className="mt-6 inline-flex h-12 items-center rounded-lg bg-brand px-6 font-display font-semibold text-white">Go to home</Link>
+      </main>
+      <Footer />
+    </div>
+  )
 }

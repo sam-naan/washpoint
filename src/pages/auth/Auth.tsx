@@ -42,7 +42,7 @@ export function Forgot() {
           <Button type="submit" className="w-full" loading={isSubmitting}>Send reset link</Button>
         </form>
       )}
-      <p className="mt-4 text-sm"><Link to="/login" className="text-brand">Back to login</Link></p>
+      <p className="mt-2 text-sm"><Link to="/login" className="inline-block py-2 text-brand">Back to login</Link></p>
     </Frame>
   )
 }

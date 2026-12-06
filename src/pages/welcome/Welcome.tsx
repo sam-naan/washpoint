@@ -125,7 +125,7 @@ function ProviderCard() {
 /** Swipeable deck. It advances by itself until the visitor takes over. */
 function Deck({ stops }: { stops: Washroom[] }) {
   const reduce = useReducedMotion()
-  const [[index, dir], setPage] = useState<[number, number]>([0, 1])
+  const [[currentId, dir], setPage] = useState<[string, number]>(['route', 1])
   const [playing, setPlaying] = useState(true)
   const cards = [
     { id: 'route', label: 'Stops along your road', node: <RouteCard /> },
@@ -135,19 +135,21 @@ function Deck({ stops }: { stops: Washroom[] }) {
     { id: 'provider', label: 'For providers', node: <ProviderCard /> },
   ]
   const count = cards.length
-  const current = cards[index % count]
+  const index = Math.max(0, cards.findIndex((c) => c.id === currentId))
+  const current = cards[index]
   const auto = playing && !reduce
-  const go = (next: number, direction: number) => setPage([(next + count) % count, direction])
+  const go = (next: number, direction: number) => setPage([cards[(next + count) % count].id, direction])
 
   useEffect(() => {
     if (!auto) return
-    const t = setTimeout(() => setPage(([i]) => [(i + 1) % count, 1]), SECONDS_PER_CARD * 1000)
+    const t = setTimeout(() => setPage([cards[(index + 1) % count].id, 1]), SECONDS_PER_CARD * 1000)
     return () => clearTimeout(t)
-  }, [auto, index, count])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [auto, currentId, count])
 
   return (
     <section aria-roledescription="carousel" aria-label="About WASHPOINT" className="px-5">
-      <div className="relative h-[344px]" onPointerDown={() => setPlaying(false)}>
+      <div className="relative h-[372px]" onPointerDown={() => setPlaying(false)}>
         {/* the edges of the cards waiting underneath */}
         <div aria-hidden className="absolute inset-x-8 bottom-[-14px] top-6 rounded-[28px] bg-brand/10" />
         <div aria-hidden className="absolute inset-x-4 bottom-[-7px] top-3 rounded-[28px] bg-brand/15" />
@@ -175,9 +177,9 @@ function Deck({ stops }: { stops: Washroom[] }) {
 
       <div className="mt-6 flex items-center justify-center gap-1">
         {cards.map((c, i) => (
-          <button key={c.id} type="button" aria-label={`Show card: ${c.label}`} aria-current={i === index % count} onClick={() => { setPlaying(false); go(i, i > index ? 1 : -1) }} className="grid h-7 place-items-center px-1">
-            <span className={cn('relative block h-2 overflow-hidden rounded-full transition-all', i === index % count ? 'w-7 bg-brand/25' : 'w-2 bg-brand/25')}>
-              {i === index % count && <motion.span key={`${c.id}-${auto}`} className="absolute inset-y-0 left-0 rounded-full bg-brand" initial={{ width: auto ? '0%' : '100%' }} animate={{ width: '100%' }} transition={{ duration: auto ? SECONDS_PER_CARD : 0, ease: 'linear' }} />}
+          <button key={c.id} type="button" aria-label={`Show card: ${c.label}`} aria-current={i === index} onClick={() => { setPlaying(false); go(i, i > index ? 1 : -1) }} className="grid h-7 place-items-center px-1">
+            <span className={cn('relative block h-2 overflow-hidden rounded-full transition-all', i === index ? 'w-7 bg-brand/25' : 'w-2 bg-brand/25')}>
+              {i === index && <motion.span key={`${c.id}-${auto}`} className="absolute inset-y-0 left-0 rounded-full bg-brand" initial={{ width: auto ? '0%' : '100%' }} animate={{ width: '100%' }} transition={{ duration: auto ? SECONDS_PER_CARD : 0, ease: 'linear' }} />}
             </span>
           </button>
         ))}

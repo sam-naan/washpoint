@@ -85,9 +85,9 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 export function Modal({ open, onOpenChange, title, description, children }: { open: boolean; onOpenChange: (o: boolean) => void; title: string; description?: string; children: React.ReactNode }) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
+      <Dialog.Portal container={typeof document === 'undefined' ? undefined : document.querySelector<HTMLElement>('.phone')}>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-line bg-white p-6 shadow-pop">
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[90%] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-line bg-white p-6 shadow-pop">
           <div className="mb-4 flex items-start justify-between gap-4">
             <div>
               <Dialog.Title className="font-display text-lg font-semibold">{title}</Dialog.Title>

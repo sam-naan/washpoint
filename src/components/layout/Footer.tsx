@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <>
     <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-1 px-4 py-6 text-xs text-muted lg:hidden">
-      {[['About', '/about'], ['Contact', '/contact'], ['Privacy', '/privacy'], ['Terms', '/terms']].map(([l, t]) => <Link key={t} to={t} className="py-1">{l}</Link>)}
+      {[['About', '/about'], ['Contact', '/contact'], ['Privacy', '/privacy'], ['Terms', '/terms']].map(([l, t]) => <Link key={t} to={t} className="px-2 py-3">{l}</Link>)}
     </nav>
     <footer className="hidden border-t border-line bg-white lg:block">
       <div className="container-page grid gap-10 py-12 md:grid-cols-5">

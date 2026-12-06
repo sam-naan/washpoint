@@ -11,8 +11,8 @@ export function WashroomCard({ w, selected, onSelect, extra }: { w: Washroom; se
   const img = w.washroom_images?.[0]?.image_url
   const facs = availableFacilities(w).slice(0, 4)
   return (
-    <button type="button" onClick={onSelect} aria-pressed={selected}
-      className={cn('flex w-full gap-3 rounded-2xl border bg-white p-3.5 text-left shadow-card transition-[transform,border-color] duration-150 hover:border-brand/50 active:scale-[0.99]', selected ? 'border-brand ring-2 ring-brand/15' : 'border-line')}>
+    <div className={cn('rounded-2xl border bg-white shadow-card transition-[transform,border-color] duration-150 hover:border-brand/50', selected ? 'border-brand ring-2 ring-brand/15' : 'border-line')}>
+    <button type="button" onClick={onSelect} aria-pressed={selected} aria-label={`${w.name}, ${CATEGORY_LABEL[w.category]}`} className="flex w-full gap-3 p-3.5 text-left active:scale-[0.99]">
       <div className="relative h-[92px] w-[92px] shrink-0 overflow-hidden rounded-xl bg-brand-50">
         {isRepresentative(img) && <span className="absolute inset-x-0 bottom-0 z-10 bg-ink/65 py-0.5 text-center text-[9px] font-semibold text-white">Representative</span>}
         {img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center text-brand/60"><MapPin className="h-6 w-6" aria-hidden /></div>}
@@ -32,9 +32,10 @@ export function WashroomCard({ w, selected, onSelect, extra }: { w: Washroom; se
           <span className="text-[11px] text-muted">Updated {timeAgo(w.last_updated_at)}</span>
         </div>
         <div className="mt-1.5"><VerificationBadge w={w} /></div>
-        {extra}
       </div>
     </button>
+    {extra && <div className="px-3.5 pb-3.5">{extra}</div>}
+    </div>
   )
 }
 export function CardSkeletons({ n = 4 }: { n?: number }) {

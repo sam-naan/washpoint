@@ -43,6 +43,7 @@ export default function Discover() {
 
   return (
     <div className="flex h-app flex-col bg-canvas">
+      <h1 className="sr-only">Find washrooms</h1>
       <BackendNotice /><SiteHeader compact />
       <div className="flex min-h-0 flex-1">
         {/* Desktop left panel */}

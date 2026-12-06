@@ -61,9 +61,11 @@ const Thumb = ({ w }: { w: Washroom }) => (
     {w.washroom_images?.[0] ? <img src={w.washroom_images[0].image_url} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-brand"><Camera className="h-6 w-6" aria-hidden /></div>}
   </div>
 )
-const StatusBadge = ({ status }: { status: string }) => status === 'VERIFIED'
-  ? <Badge tone="green"><BadgeCheck className="h-3 w-3" />Verified business</Badge>
-  : <Badge tone={status === 'PENDING' ? 'amber' : 'red'}>Verification {status.toLowerCase()}</Badge>
+const StatusBadge = ({ status }: { status: string }) => (
+  <span className={`inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-bold ${status === 'VERIFIED' ? 'text-brand-700' : status === 'PENDING' ? 'text-[#8A5A00]' : 'text-[#B03A36]'}`}>
+    {status === 'VERIFIED' ? <><BadgeCheck className="h-3.5 w-3.5" />Verified business</> : `Verification ${status.toLowerCase()}`}
+  </span>
+)
 
 function AvailabilityPicker({ w, onSet }: { w: Washroom; onSet: (s: Availability) => void }) {
   return (

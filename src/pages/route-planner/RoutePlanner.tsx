@@ -113,7 +113,7 @@ export default function RoutePlanner() {
                     extra={<div className="mt-2 space-y-1 text-xs text-muted">
                       <p><strong className="text-ink">{fmtDistance(w.route_distance_m)}</strong> from route{w.distance_m != null && <> · {fmtDistance(w.distance_m)} straight-line from start</>}</p>
                       {route && <p>≈ {fmtDistance((w.route_fraction ?? 0) * route.distanceM)} along the route (by route geometry)</p>}
-                      <p>Detour: {detours[w.id] ?? <span role="button" tabIndex={0} className="cursor-pointer text-brand underline" onClick={(e) => { e.stopPropagation(); void estimate(w) }} onKeyDown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); void estimate(w) } }}>estimate road detour</span>}</p>
+                      <p>Detour: {detours[w.id] ?? <button type="button" className="inline-block py-1.5 font-semibold text-brand underline" onClick={() => void estimate(w)}>estimate road detour</button>}</p>
                     </div>} />
                 ))}
               </>)}

@@ -4,45 +4,16 @@ import { useQuery } from '@tanstack/react-query'
 import { AlertTriangle, ArrowRight, Download, MapPin, Route as RouteIcon, Search } from 'lucide-react'
 import { BackendNotice } from '@/components/common/BackendNotice'
 import { SiteHeader } from '@/components/layout/SiteHeader'
-import { Skeleton, Stars } from '@/components/ui'
-import { EntryBadge, OpenBadge } from '@/components/washrooms/parts'
+import { Skeleton } from '@/components/ui'
+import { PlaceCard } from '@/components/washrooms/PlaceCard'
 import { useAuth } from '@/hooks/useAuth'
 import { useInstall } from '@/lib/pwa'
 import { listWashrooms } from '@/services/washrooms'
 import { backendConfigured } from '@/lib/env'
 import { effectiveCleanliness } from '@/lib/utils'
-import { isRepresentative } from '@/lib/photoCredits'
-import { CATEGORY_LABEL, FACILITY_LABEL, type FacilityType, type Washroom } from '@/types'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 const rise = (delay: number) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, ease: EASE, delay } })
-
-function PlaceCard({ w }: { w: Washroom }) {
-  const rating = effectiveCleanliness(w)
-  const photos = w.washroom_images ?? []
-  const facilities = (w.washroom_facilities ?? []).filter((f) => f.availability_status === 'AVAILABLE').slice(0, 3)
-  return (
-    <Link to={`/washroom/${w.id}`} className="block overflow-hidden rounded-[24px] border border-line bg-white shadow-card transition-transform duration-150 active:scale-[0.99]">
-      <div className="relative h-[168px] bg-brand-50">
-        {photos[0] && <img src={photos[0].image_url} alt={`Photo of ${w.name}`} loading="lazy" className="h-full w-full object-cover" />}
-        <span className="absolute left-3 top-3"><OpenBadge w={w} /></span>
-        {isRepresentative(photos[0]?.image_url) && <span className="absolute bottom-3 left-3 rounded-full bg-ink/65 px-2.5 py-1 text-[11px] font-semibold text-white">Representative photo</span>}
-        {photos.length > 1 && <span className="absolute bottom-3 right-3 rounded-full bg-ink/60 px-2.5 py-1 text-[11px] font-semibold text-white">{photos.length} photos</span>}
-      </div>
-      <div className="p-4">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="min-w-0 truncate font-display text-base font-bold">{w.name}</h3>
-          {rating != null && <span className="flex shrink-0 items-center gap-1 text-sm font-bold"><Stars value={rating} size={12} />{Number(rating).toFixed(1)}</span>}
-        </div>
-        <p className="mt-0.5 truncate text-xs text-muted">{CATEGORY_LABEL[w.category]} · {w.address}</p>
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          <EntryBadge w={w} />
-          {facilities.map((f) => <span key={f.facility_type} className="rounded-full bg-canvas px-2.5 py-0.5 text-xs font-medium text-ink/80">{FACILITY_LABEL[f.facility_type as FacilityType]}</span>)}
-        </div>
-      </div>
-    </Link>
-  )
-}
 
 /** The traveller's home. Providers and admins have their own dashboards. */
 export default function Home() {
@@ -99,7 +70,7 @@ export default function Home() {
         <motion.section {...rise(0.2)} className="mt-7" aria-labelledby="top-stops">
           <div className="flex items-end justify-between">
             <h2 id="top-stops" className="font-display text-lg font-extrabold">Top rated stops</h2>
-            <Link to="/discover" className="text-sm font-semibold text-brand-700">See all</Link>
+            <Link to="/discover" className="py-2 text-sm font-semibold text-brand-700">See all</Link>
           </div>
           <div className="mt-3 space-y-4">
             {q.isLoading && Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-[270px] w-full rounded-[24px]" />)}

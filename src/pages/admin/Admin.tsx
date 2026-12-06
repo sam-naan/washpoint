@@ -128,7 +128,7 @@ export function AdminApprovals() {
           <Card key={w.id} className="space-y-3 p-4">
             <Photos images={w.washroom_images} />
             <div><h2 className="font-display text-base font-bold">{w.name}</h2><p className="text-xs text-muted">{CATEGORY_LABEL[w.category]} · sent {timeAgo(w.created_at)}</p></div>
-            <p className="flex gap-2 text-sm"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden /><a className="underline" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${w.latitude}&mlon=${w.longitude}#map=17/${w.latitude}/${w.longitude}`}>{w.address}</a></p>
+            <p className="flex gap-2 text-sm"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden /><a className="inline-block py-1 underline" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${w.latitude}&mlon=${w.longitude}#map=17/${w.latitude}/${w.longitude}`}>{w.address}</a></p>
             <p className="text-sm">{ENTRY_LABEL[w.entry_type]}{w.entry_type === 'PAID' ? `, ₹${w.entry_fee}` : ''} · {hoursLabel(w.opening_hours)}</p>
             {w.access_notes && <p className="text-sm text-muted">{w.access_notes}</p>}
             <div className="flex flex-wrap gap-1.5">{facilities.map((f) => <Badge key={f.facility_type} tone="green">{FACILITY_LABEL[f.facility_type]}</Badge>)}{!facilities.length && <span className="text-xs text-muted">No facilities declared</span>}</div>
@@ -230,7 +230,7 @@ export function AdminReports() {
           <p className="text-xs text-muted">{r.washrooms?.name ?? 'Review report'} · {timeAgo(r.created_at)}</p>
           <p className="text-sm">{r.description || <span className="text-muted">No details given</span>}</p>
           {r.admin_notes && <p className="rounded-2xl bg-canvas p-2 text-xs">Admin notes: {r.admin_notes}</p>}
-          {r.washroom_id && <Link to={`/washroom/${r.washroom_id}`} className="text-sm font-semibold text-brand">Open listing</Link>}
+          {r.washroom_id && <Link to={`/washroom/${r.washroom_id}`} className="inline-block py-2 text-sm font-semibold text-brand">Open listing</Link>}
           {r.status !== 'RESOLVED' && r.status !== 'DISMISSED' && <>
             <Input placeholder="Admin notes" aria-label="Admin notes" value={n[r.id] ?? ''} onChange={(e) => setN({ ...n, [r.id]: e.target.value })} />
             <div className="flex gap-2">
