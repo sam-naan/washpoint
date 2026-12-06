@@ -7,13 +7,16 @@ import type { Profile, Role } from '@/types'
 interface AuthCtx {
   session: Session | null; profile: Profile | null; loading: boolean; role: Role | null
   refreshProfile: () => Promise<void>; signOut: () => Promise<void>
+  /** true for a moment after the person logs out, so screens know to go to the start page instead of the sign-in */
+  justSignedOut: boolean
 }
-const Ctx = createContext<AuthCtx>({ session: null, profile: null, loading: true, role: null, refreshProfile: async () => {}, signOut: async () => {} })
+const Ctx = createContext<AuthCtx>({ session: null, profile: null, loading: true, role: null, refreshProfile: async () => {}, signOut: async () => {}, justSignedOut: false })
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(backendConfigured)
+  const [justSignedOut, setJustSignedOut] = useState(false)
 
   const loadProfile = async (uid: string | undefined) => {
     if (!uid) { setProfile(null); return }
@@ -36,7 +39,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={{
       session, profile, loading, role: profile && !profile.suspended ? profile.role : null,
       refreshProfile: () => loadProfile(session?.user.id),
-      signOut: async () => { await supabase.auth.signOut(); setProfile(null) },
+      justSignedOut,
+      signOut: async () => { setJustSignedOut(true); await supabase.auth.signOut(); setSession(null); setProfile(null); setTimeout(() => setJustSignedOut(false), 2000) },
     }}>{children}</Ctx.Provider>
   )
 }
